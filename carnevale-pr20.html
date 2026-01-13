@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>🎭 Iscrizione Carnevale 🎉</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', Arial, sans-serif;
+    background: linear-gradient(45deg, #ff0080, #ffcc00, #00c3ff);
+    min-height: 100vh;
+}
+
+/* CONTENITORE FORM */
+.container {
+    background: white;
+    padding: 30px;
+    max-width: 520px;
+    margin: 40px auto;
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+h1 {
+    color: #ff0080;
+    margin-bottom: 20px;
+}
+
+/* FORM CENTRATO */
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* INPUT */
+input {
+    width: 90%;
+    max-width: 420px;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 12px;
+    border: 2px solid #ffcc00;
+    font-size: 15px;
+}
+
+/* BOTTONE */
+button {
+    background: #00c3ff;
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 90%;
+    max-width: 420px;
+    font-size: 18px;
+    border-radius: 18px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #ff0080;
+}
+
+/* MESSAGGIO SUCCESSO */
+#success {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #ff0080, #ffcc00, #00c3ff);
+    color: white;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 36px;
+    z-index: 999;
+    overflow: hidden;
+}
+
+/* CORIANDOLI */
+.confetti {
+    position: absolute;
+    bottom: -20px;
+    width: 10px;
+    height: 10px;
+    animation: fly 3s linear infinite;
+}
+
+@keyframes fly {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="formContainer">
+    <h1>🎭 Iscrizione Sfilata di Carnevale 🎉</h1>
+
+    <!-- FORM GOOGLE MODULI -->
+    <form id="iscrizioneForm"
+          action="https://docs.google.com/forms/d/e/1FAIpQLScZ_MD2dSDD_YBRaZssrrqzxK7KLzLUvP86wdGPofFROCEhRg/formResponse"
+          method="POST"
+          target="hidden_iframe"
+          onsubmit="submitted=true;">
+
+        <!-- DATI BAMBINO -->
+        <input name="entry.638534531" placeholder="Nome e Cognome Bambino" required>
+        <input type="date" name="entry.913846920" required>
+        <input name="entry.662657768" placeholder="Scuola frequentata" required>
+        <input name="entry.1563060949" placeholder="Da cosa è travestito/a?" required>
+
+        <!-- DATI GENITORI -->
+        <input name="entry.1532139185" placeholder="Nome Genitore 1" required>
+        <input name="entry.1215377817" placeholder="Telefono Genitore 1" required>
+
+        <input name="entry.1621111553" placeholder="Nome Genitore 2 (opzionale)">
+        <input name="entry.255343312" placeholder="Telefono Genitore 2 (opzionale)">
+
+        <button type="submit">🎉 REGISTRA IL BAMBINO 🎉</button>
+    </form>
+</div>
+
+<!-- MESSAGGIO FINALE -->
+<div id="success">
+    <h1 style="color: white;">SEI STATO REGISTRATO!</h1>
+    <p>Ci vediamo alla festa 😉</p>
+</div>
+
+<!-- IFRAME NASCOSTO -->
+<iframe name="hidden_iframe" style="display:none"
+onload="if(submitted) showSuccess();"></iframe>
+
+<script>
+let submitted = false;
+
+/* MOSTRA MESSAGGIO + CORIANDOLI */
+function showSuccess() {
+    document.getElementById("formContainer").style.display = "none";
+    document.getElementById("success").style.display = "flex";
+    startConfetti();
+}
+
+/* CREA CORIANDOLI */
+function startConfetti() {
+    for (let i = 0; i < 80; i++) {
+        let confetto = document.createElement("div");
+        confetto.classList.add("confetti");
+        confetto.style.left = Math.random() * 100 + "vw";
+        confetto.style.backgroundColor =
+            "hsl(" + Math.random() * 360 + ", 100%, 50%)";
+        confetto.style.animationDuration = (2 + Math.random() * 2) + "s";
+        document.getElementById("success").appendChild(confetto);
+    }
+}
+</script>
+
+</body>
+</html>
